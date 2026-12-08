@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Selected work by Emma — logos, flyers, web projects and more.">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+
+    <title>work · emma</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="top">
+
+    <header class="navbar">
+        <a href="index.html" class="logo" aria-label="Emma — home">
+            <img src="images/logo.png" alt="emma">
+        </a>
+
+        <nav aria-label="Main">
+            <a href="work.html" aria-current="page">Work</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="page-hero">
+            <p class="eyebrow">portfolio</p>
+            <h1>selected <em>work</em></h1>
+            <p>logos, flyers, web projects and more. filter by type, and click anything to see more.</p>
+        </section>
+
+        <section class="section" style="padding-top: 40px;">
+            <div class="filters" id="filters" role="group" aria-label="Filter work by type"></div>
+            <div class="logo-grid" id="logo-grid"></div>
+        </section>
+
+        <section class="contact section">
+            <p class="eyebrow">have a project in mind?</p>
+            <h2>let's create<br><em>something meaningful.</em></h2>
+            <a href="contact.html" class="text-link">get in touch</a>
+        </section>
+
+    </main>
+
+    <dialog class="logo-modal" id="logo-modal" aria-labelledby="modal-title">
+        <button class="modal-close" id="modal-close" aria-label="Close">close ✕</button>
+
+        <div class="modal-inner">
+
+            <div class="modal-image">
+                <img id="modal-img" src="" alt="">
+                <div class="live-frame" id="modal-live" hidden></div>
+            </div>
+
+            <div class="modal-info">
+                <p class="eyebrow" id="modal-eyebrow"></p>
+                <h2 id="modal-title"></h2>
+
+                <dl class="modal-meta" id="modal-meta"></dl>
+
+                <p class="modal-desc" id="modal-desc"></p>
+                <ul class="modal-tags" id="modal-tags"></ul>
+
+                <a class="text-link" id="modal-link" target="_blank" rel="noopener" hidden>visit project</a>
+
+                <div class="modal-nav">
+                    <button id="modal-prev" aria-label="Previous">← prev</button>
+                    <span id="modal-count"></span>
+                    <button id="modal-next" aria-label="Next">next →</button>
+                </div>
+            </div>
+
+        </div>
+    </dialog>
+
+ 
+    <footer>
+        <span>© 2026 Emma</span>
+        <span>ideas, visualized</span>
+        <span class="copyright-note">Please ask for my permission before copying or using my work.</span>
+        <a href="#top">back to top ↑</a>
+    </footer>
+
+
+   <script>
+    var items = [
+        {
+            name: "Shizuku Coffee",
+            live: "https://e0zzza.github.io/Shizuku-Coffee/",
+            category: "web",
+            year: "2026",
+            client: "personal project",
+            description: "a japanese-inspired coffee shop e-commerce experience. this is the live site, so you can scroll and click around.",
+            tags: ["web design", "e-commerce", "HTML · CSS · JS"],
+            link: "https://e0zzza.github.io/Shizuku-Coffee/"
+        },
+    {
+        name:"PryOn",
+        live: "https://e0zzza.github.io/pryon/",
+        category: "web",
+        year: "2026",
+        client: "personal project for a competition",
+        description: "a web app featuring a rule-based SMS scam detector, developed as a student research project for AMAVET. it analyzes slovak SMS messages using keyword detection and a scoring system, without relying on AI or machine learning.",
+        tags: ["web app", "scam detection", "sms analysis"],
+        link: "https://e0zzza.github.io/pryon/"
+    },
+        {
+            name: "School Parliament",
+            image: "images/skparl_transparent.png",
+            category: "logo",
+            year: "2026",
+            client: "SPŠE Prešov",
+            description: "logo for the school parliament of SPŠE Prešov. a classical building as a symbol of the institution, with the students as its foundation.",
+            tags: ["emblem", "education", "red & black"]
+        },
+
+    {
+        name: "Lumière",
+        image: "images/lumiere.png",
+        category: "logo",
+        year: "2024",
+        client: "personal project",
+        description: "logo for a fictional flying company called Lumière. The design is inspired by the concept of light and flight, combining sleek lines and a modern aesthetic.",
+        tags: ["logo design", "branding", "minimalist"]
+    },
+{
+    name: "Valentine’s Drop of Blood",
+    image: "images/valentine.png",
+    category: "flyer",
+    year: "2026",
+    client: "SPŠE Prešov",
+    description: "a flyer for a school event called 'Valentine’s Drop of Blood', promoting a blood donation drive organized by NTS SR. some details have been modified for privacy reasons.",
+    tags: ["flyer design", "event promotion", "red & white"]
+},
+{
+    name: "Turn The World Blue",
+    image: "images/turntheworldblue.png",
+    category: "flyer",
+    year: "2026",
+    client: "SPŠE Prešov",
+    description: "a flyer for a school event called 'Turn The World Blue', raising awareness about children's rights and the importance of protecting them. event challenges people to wear blue and support world children's day.",
+    tags: ["flyer design", "event promotion", "blue & white"]
+},
+{
+    name: "May Festival",
+    image: "images/mayfestival.png",
+    category: "flyer",
+    year: "2026",
+    client: "SPŠE Prešov",
+    description: "a flyer for a school event called 'May Festival', collaborating with another school Stredná zdravotnícka škola in Prešov. some details have been modified for privacy reasons.",
+    tags: ["flyer design", "event promotion", "pink & white"]
+},
+{
+    name: "Girl in IT",
+    image: "images/dievcavit.png",
+    category: "flyer",
+    year: "2026",
+    client: "SPŠE Prešov",
+    description: "a flyer for a school event called 'Girl in IT', promoting the participation of girls in the field of information technology. the event aims to inspire and encourage young women to pursue careers in tech. some details have been modified for privacy reasons.",
+    tags: ["flyer design", "event promotion", "pink & black"]
+}
+];
+
+
+    var FRAME_W = 1440;
+    var grid = document.getElementById('logo-grid');
+    var filters = document.getElementById('filters');
+    var modal = document.getElementById('logo-modal');
+    var modalInner = modal.querySelector('.modal-inner');
+    var modalImg = document.getElementById('modal-img');
+    var modalLive = document.getElementById('modal-live');
+    var list = items.slice();
+    var current = 0;
+
+    function esc(text) {
+        var d = document.createElement('div');
+        d.textContent = text == null ? '' : text;
+        return d.innerHTML;
+    }
+
+    function fit(box) {
+        var frame = box.querySelector('iframe');
+        if (frame && box.clientWidth) {
+            frame.style.transform = 'scale(' + box.clientWidth / FRAME_W + ')';
+        }
+    }
+
+    var ro = ('ResizeObserver' in window)
+        ? new ResizeObserver(function (entries) {
+            entries.forEach(function (en) { fit(en.target); });
+        })
+        : null;
+
+    function watch(box) {
+        if (ro) ro.observe(box);
+        fit(box);
+    }
+
+    watch(modalLive);
+
+    var cats = ['all'];
+    items.forEach(function (it) { if (cats.indexOf(it.category) < 0) cats.push(it.category); });
+
+    filters.innerHTML = cats.map(function (c, i) {
+        return '<button data-cat="' + esc(c) + '"' + (i === 0 ? ' class="active"' : '') + '>' + esc(c) + '</button>';
+    }).join('');
+
+    filters.addEventListener('click', function (e) {
+        var btn = e.target.closest('button');
+        if (!btn) return;
+        filters.querySelectorAll('button').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        render(btn.dataset.cat);
+    });
+
+    function render(cat) {
+        list = cat === 'All' ? items.slice() : items.filter(function (it) { return it.category === cat; });
+
+        grid.innerHTML = list.map(function (it, i) {
+            var thumb = it.live
+                ? '<div class="thumb live"><iframe src="' + esc(it.live) + '" title="' + esc(it.name) + ' live preview" loading="lazy" tabindex="-1"></iframe><div class="live-cover"><span>' + esc(it.name) + '</span><small>live preview ↗</small></div></div>'
+                : '<div class="thumb work-image"><img src="' + esc(it.image) + '" alt="' + esc(it.name) + '" loading="lazy"><div class="live-cover"><span>' + esc(it.name) + '</span><small>' + esc(it.category) + ' ↗</small></div></div>';
+
+            return '<div class="logo-card' + (it.live ? ' wide' : '') + '" role="button" tabindex="0" data-i="' + i + '" aria-label="Open ' + esc(it.name) + '">' +
+                thumb +
+                '<h3>' + esc(it.name) + '</h3>' +
+                '<p>' + esc(it.category) + ' · ' + esc(it.year) + '</p>' +
+                '</div>';
+        }).join('');
+
+        grid.querySelectorAll('.thumb.live').forEach(watch);
+    }
+
+    grid.addEventListener('click', function (e) {
+        var card = e.target.closest('.logo-card');
+        if (card) show(parseInt(card.dataset.i, 10), true);
+    });
+
+    grid.addEventListener('keydown', function (e) {
+        var card = e.target.closest('.logo-card');
+        if (card && (e.key === 'Enter' || e.key === ' ')) {
+            e.preventDefault();
+            show(parseInt(card.dataset.i, 10), true);
+        }
+    });
+
+    render('All');
+
+    function show(i, open) {
+        current = (i + list.length) % list.length;
+        var it = list[current];
+        var isLive = !!it.live;
+
+        modalInner.classList.toggle('live', isLive);
+        modalImg.hidden = isLive;
+        modalLive.hidden = !isLive;
+
+        if (isLive) {
+            modalLive.innerHTML = '<iframe src="' + esc(it.live) + '" title="' + esc(it.name) + ' live demo"></iframe>';
+            fit(modalLive);
+        } else {
+            modalLive.innerHTML = '';
+            modalImg.src = it.image;
+            modalImg.alt = it.name;
+        }
+
+        document.getElementById('modal-eyebrow').textContent = it.category;
+        document.getElementById('modal-title').textContent = it.name;
+        document.getElementById('modal-desc').textContent = it.description;
+
+        document.getElementById('modal-meta').innerHTML =
+            '<dt>Year</dt><dd>' + esc(it.year) + '</dd>' +
+            '<dt>For</dt><dd>' + esc(it.client) + '</dd>';
+
+        document.getElementById('modal-tags').innerHTML =
+            (it.tags || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+
+        var link = document.getElementById('modal-link');
+        if (it.link) { link.href = it.link; link.hidden = false; } else { link.hidden = true; }
+
+        document.getElementById('modal-count').textContent =
+            String(current + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0');
+
+        if (open && !modal.open) modal.showModal();
+    }
+
+    document.getElementById('modal-prev').onclick = function () { show(current - 1); };
+    document.getElementById('modal-next').onclick = function () { show(current + 1); };
+    document.getElementById('modal-close').onclick = function () { modal.close(); };
+
+    modal.addEventListener('click', function (e) {
+        if (e.target === modal) modal.close();
+    });
+
+    modal.addEventListener('close', function () { modalLive.innerHTML = ''; });
+
+    document.addEventListener('keydown', function (e) {
+        if (!modal.open) return;
+        if (e.key === 'ArrowLeft') show(current - 1);
+        if (e.key === 'ArrowRight') show(current + 1);
+    });
+</script> 
+
+    <script src="language.js"></script>
+</body>
+</html>

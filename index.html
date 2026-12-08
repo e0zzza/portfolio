@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Emma's portfolio — IT student working across design and development.">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+
+    <title>emma · portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body id="top">
+
+    <header class="navbar">
+        <a href="index.html" class="logo" aria-label="Emma — home">
+            <img src="images/logo.png" alt="emma">
+        </a>
+
+        <nav aria-label="Main">
+            <a href="work.html">Work</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <p class="eyebrow">graphic design · logo · flyers</p>
+
+            <h1>
+               ideas, <em>visualized</em>
+            </h1>
+
+          <br>
+          <br>
+         
+            <a href="#work" class="text-link">explore my work </a>
+        </section>
+
+
+        <section class="featured" aria-labelledby="featured-title">
+            <div class="featured-info">
+                <div>
+                    <p class="eyebrow">WEB DESIGN</p>
+                    <h2 id="featured-title">shizuku coffee</h2>
+                    <p>a japanese-inspired coffee shop e-commerce experience</p>
+                </div>
+
+                <div class="project-links">
+                    <a href="https://e0zzza.github.io/Shizuku-Coffee/" target="_blank" rel="noopener">visit website ↗</a>
+                    <a href="https://github.com/e0zzza/Shizuku-Coffee" target="_blank" rel="noopener">source code ↗</a>
+                </div>
+            </div>
+            <br>
+
+            <a class="featured-preview"
+               href="https://e0zzza.github.io/Shizuku-Coffee/"
+               target="_blank" rel="noopener"
+               aria-label="Open Shizuku Coffee website">
+                <iframe src="https://e0zzza.github.io/Shizuku-Coffee/"
+                        title="Shizuku Coffee live preview"
+                        referrerpolicy="no-referrer"
+                        tabindex="-1"></iframe>
+            </a>
+
+        
+
+        </section>
+
+<section id="work" class="section">
+
+    <a href="work.html" class="logos-banner">
+        <div>
+            <p class="eyebrow">portfolio</p>
+            <h2>everything i've <em>made so far</em></h2>
+            <p>logos, flyers, web projects and more. <br> click through to explore each piece.</p>
+        </div>
+        <span class="arrow">view all work</span>
+    </a>
+
+</section>
+
+<section id="about" class="about section">
+
+    <div>
+        <p class="eyebrow">about me</p>
+        <h2>visualizing &amp; designing</h2>
+    </div>
+
+    <div class="about-text">
+        <p class="lead">
+            i'm emma, an IT student and designer. <br>
+            i design <em>logos, flyers and websites.</em>
+        </p>
+
+        <a href="about.html" class="text-link">more about me</a>
+    </div>
+
+</section>
+
+
+        <section id="contact" class="contact section">
+
+            <p class="eyebrow">have a project in mind?</p>
+
+            <h2>
+                let's create<br>
+                <em>something meaningful.</em>
+            </h2>
+
+            <a href="mailto:farkasovaemma555@gmail.com" class="text-link">get in touch</a>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <span>© 2026 Emma</span>
+        <span>ideas, visualized</span>
+        <span class="copyright-note">please ask for my permission before copying or using my work.</span>
+        <a href="#top">back to top ↑</a>
+    </footer>
+
+<script>
+    (function () {
+        var box = document.querySelector('.featured-preview');
+        var frame = box && box.querySelector('iframe');
+        if (!frame) return;
+
+        function fit() {
+            frame.style.transform = 'scale(' + box.clientWidth / 1440 + ')';
+        }
+
+        fit();
+        window.addEventListener('load', fit);
+        window.addEventListener('resize', fit);
+        if ('ResizeObserver' in window) new ResizeObserver(fit).observe(box);
+    })();
+</script>
+
+    <script src="language.js"></script>
+</body>
+</html>
